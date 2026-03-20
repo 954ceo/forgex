@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgeX | Precision Built for Tomorrow</title>
+    <meta name="description" content="ForgeX provides tech precision, SaaS, assembly, and government contracts.">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-light: #f8fafc;
+            --section-bg: #ffffff;
+            --navy-blue: #001f3f;
+            --slate-accent: #334155;
+            --border-color: #e2e8f0;
+            --transition-speed: 0.3s;
+        }
+
+        /* Base Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--slate-accent);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            color: var(--navy-blue);
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        p {
+            margin-top: 0;
+        }
+
+        section {
+            padding: 80px 0;
+            background-color: var(--section-bg);
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--navy-blue);
+            color: #ffffff;
+            padding: 16px 36px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 31, 63, 0.4), 0 8px 10px -6px rgba(0, 31, 63, 0.1);
+        }
+
+        /* Fade-in Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: var(--bg-light);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            margin-bottom: 48px;
+            color: var(--slate-accent);
+            max-width: 600px;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.25rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about ul {
+            list-style: none;
+            padding: 0;
+            font-size: 1.125rem;
+        }
+
+        .about li {
+            position: relative;
+            padding-left: 36px;
+            margin-bottom: 24px;
+        }
+
+        .about li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--navy-blue);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .about strong {
+            color: var(--navy-blue);
+        }
+
+        /* Services Section */
+        .services-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .services-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 16px;
+        }
+
+        .services-header p {
+            font-size: 1.125rem;
+            color: var(--slate-accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--section-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 64px 20px 40px;
+        }
+
+        footer h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+
+        footer p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        footer a:hover {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .copyright {
+            margin-top: 64px;
+            font-size: 0.875rem;
+            color: #94a3b8;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="fade-in">
+            <h1>Precision Built for Tomorrow</h1>
+            <p>Software. Manufacturing. Support. Contracts.</p>
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container fade-in">
+            <div class="about-content">
+                <h2>About ForgeX</h2>
+                <ul>
+                    <li><strong>Uncompromising Precision:</strong> Leveraging strict methodologies to deliver high-fidelity outputs for complex manufacturing challenges.</li>
+                    <li><strong>Adaptive Implementation:</strong> Fluidly transitioning from blueprint phases directly into scalable production and rigorous final assembly.</li>
+                    <li><strong>Mission Critical Reliability:</strong> Providing unwavering tech and software support tailored directly to the demanding nature of government contracts.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="services-header fade-in">
+                <h2>Our Expertise</h2>
+                <p>Deploying specialized solutions across hardware, software, and compliance.</p>
+            </div>
+            
+            <div class="grid">
+                <!-- Service 1 -->
+                <div class="card fade-in" style="transition-delay: 0.1s;">
+                    <span class="icon" role="img" aria-label="Cloud and compute">☁️</span>
+                    <h3>SaaS Development</h3>
+                    <p>Modern, cloud-native software solutions built for extreme scalability, data security, and seamless integration with existing industrial workflows.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="card fade-in" style="transition-delay: 0.2s;">
+                    <span class="icon" role="img" aria-label="Gears">⚙️</span>
+                    <h3>Precision Assembly</h3>
+                    <p>Hardware manufacturing and integration supported by exact quality assurance. We manage component assembly with true machinist precision.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="card fade-in" style="transition-delay: 0.3s;">
+                    <span class="icon" role="img" aria-label="Shield">🏛️</span>
+                    <h3>Gov Tech Contracts</h3>
+                    <p>Navigating defense and federal compliance with ease. We supply audited, cleared technologies specifically shaped for government infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="container fade-in">
+            <h2>Ready to Accelerate?</h2>
+            <p>Let's discuss how ForgeX can execute on your most demanding projects.</p>
+            <p style="margin-bottom: 0;">Email us at: <a href="mailto:contact@forgex.com">contact@forgex.com</a></p>
+            
+            <div class="copyright">
+                &copy; <span id="year"></span> ForgeX Innovation Systems. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set current year in footer
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: Unobserve element if we only want it to fade in once
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
